@@ -110,6 +110,7 @@ travelboard/
       prompt.ts         generated from prompts/*.md by bundle-prompt.cjs
   .github/workflows/
     keepalive.yml       daily keep-alive call to tb_ping in project travelboard (6.8 step 5)
+    tag-releases.yml    tags each release in CHANGELOG.md on its commit in main, after the merge
   checks/
     static.cjs          parse inline scripts, validate manifest, sw cache list matches files
     smoke.sql           RPC and grant smoke tests
@@ -742,6 +743,7 @@ Each skeleton is expanded to full spec before its module starts.
 
 ## 12. Change log
 
+- 26/12/26 4.2: Gary's decision. Releases are tagged by a GitHub workflow, `tag-releases.yml`, after the merge, so tagging no longer needs the rig. It only adds missing tags. No client change, no version bump.
 - 24/11/26 4.1, 4.2, 6.8 step 5, 10: Gary's decision after Supabase's warning email of 24/11/26 that project `travelboard` would be paused for low activity, though the keep-alive had run green daily (its anonymous `rpc/tb_whoami` only drew Postgres's 42501, which evidently does not count). Migration 0010 adds `public.tb_ping()`, executable by `anon`, the one exception to CLAUDE.md rule 3: no input, reads one row of `travel.captures`, returns only the server time. The workflow calls it and passes only on HTTP 200. No client change, no version bump.
 - 10/11/26 7A.2: correction. 0.17.0's Camera original note said Android Chrome had no save or folder picker (the File System Access API desktop only). Wrong: it reached Chrome for Android and WebView in 132 (Chrome 132 release notes; MDN compatibility data), read 10/11/26. Found when Gary asked for a folder other than Download.
 - 10/11/26 7A.2: Gary's decision (the 0.17.0 originals landed in Download). Camera originals go to a folder he chooses once in Settings, Photos (a travelboard folder, or DCIM/Camera for the camera roll), through `showDirectoryPicker`; Download stays the fallback when no folder is chosen, when Chrome has not kept access, or when the write fails, with one line saying why and Allow in Settings. Client 0.18.0; no migration.
